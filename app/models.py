@@ -5,31 +5,32 @@ from .database import Base
 class Manual(Base):
     __tablename__ = "manuais"
     id = Column(Integer, primary_key=True, index=True)
-    titulo = Column(String)
-    maquina = Column(String)
-    arquivo = Column(String)  # caminho do arquivo
+    titulo = Column(String(255))
+    maquina = Column(String(255))
+    arquivo = Column(String(255))  # caminho do arquivo
 
 class Receita(Base):
     __tablename__ = "receitas"
     id = Column(Integer, primary_key=True, index=True)
-    nome = Column(String)
-    material = Column(String)
-    maquina = Column(String)
-    grau_dureza = Column(String)
-    dados = Column(String)  # JSON string com os dados da tabela
+    nome = Column(String(255))
+    material = Column(String(255))
+    maquina = Column(String(255))
+    grau_dureza = Column(String(255))
+    from sqlalchemy import Text
+    dados = Column(Text)  # JSON string com os dados da tabela
 
 class User(Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
-    username = Column(String, unique=True, index=True)
-    hashed_password = Column(String)
+    username = Column(String(255), unique=True, index=True)
+    hashed_password = Column(String(255))
     is_admin = Column(Boolean, default=False)
 
 
 class Cliente(Base):
     __tablename__ = "clientes"
     id = Column(Integer, primary_key=True, index=True)
-    num_serie = Column(String, unique=True, index=True)
-    empresa = Column(String)
-    senha = Column(String)
+    num_serie = Column(String(255), unique=True, index=True)
+    empresa = Column(String(255))
+    senha = Column(String(255))
