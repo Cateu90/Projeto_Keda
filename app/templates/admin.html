@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        /* Removido scroll das abas */
+        .table-container {
+            margin-bottom: 24px;
+        }
+        /* Scroll para tabela de edição de receita */
+        .modal-content .custom-table {
+            display: block;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .admin-form input[type="text"],
+        .admin-form input[type="email"],
+        .admin-form input[type="password"],
+        .admin-form input[type="file"],
+        .admin-form select,
+        .admin-form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e0e6ed;
+            border-radius: 12px;
+            background: #f8fafc;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            box-shadow: 0 2px 8px rgba(31,59,122,0.06);
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .admin-form input[type="text"]:focus,
+        .admin-form input[type="email"]:focus,
+        .admin-form input[type="password"]:focus,
+        .admin-form input[type="file"]:focus,
+        .admin-form select:focus,
+        .admin-form textarea:focus {
+            border-color: #1f3b7a;
+            box-shadow: 0 0 0 3px rgba(31,59,122,0.10);
+            background: #fff;
+        }
+        .admin-form input[type="file"] {
+            padding: 8px 0;
+            background: #f8fafc;
+            border: none;
+            box-shadow: none;
+        }
+        .admin-form select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="%231f3b7a" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 20px 20px;
+        }
+        .admin-form button,
+        .admin-form input[type="submit"],
+        .admin-form input[type="button"] {
+            background: linear-gradient(90deg, #1f3b7a 60%, #2c5aa0 100%);
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(31,59,122,0.10);
+            transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .admin-form button:hover,
+        .admin-form input[type="submit"]:hover,
+        .admin-form input[type="button"]:hover {
+            background: #2c5aa0;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(31,59,122,0.18);
+        }
+        .custom-table input[type="text"] {
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            box-shadow: none;
+        }
+        .custom-table input[type="text"]:focus {
+            border-color: #1f3b7a;
+            box-shadow: 0 0 0 2px rgba(31,59,122,0.10);
+        }
+    </style>
+    <style>
+        .tab-buttons {
+            gap: 12px;
+        }
+        .tab-btn {
+            background: #f5f7fa;
+            color: #1f3b7a;
+            border: none;
+            border-radius: 24px;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0;
+            box-shadow: 0 2px 8px rgba(31,59,122,0.07);
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .tab-btn.active, .tab-btn:focus {
+            background: linear-gradient(90deg, #1f3b7a 60%, #2c5aa0 100%);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(31,59,122,0.13);
+        }
+        .tab-btn:hover {
+            background: #e9ecef;
+            color: #1f3b7a;
+        }
+        .admin-form button[type="submit"] {
+            background: linear-gradient(90deg, #1f3b7a 60%, #2c5aa0 100%);
+            color: #fff;
+            border: none;
+            border-radius: 24px;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 18px;
+            box-shadow: 0 2px 8px rgba(31,59,122,0.10);
+            transition: background 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .admin-form button[type="submit"]:hover {
+            background: #2c5aa0;
+            box-shadow: 0 4px 16px rgba(31,59,122,0.18);
+        }
+    </style>
+    <title>Keda | Administrador</title>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo-emp">
+                <img src="/static/img/Logo_Keda.png" alt="Logo Keda">
+        </div>
+        <ul class="menu">
+            <li><a href="#" class="active"><span>Administrador</span></a></li>
+        </ul>
+    </aside>
+    <div class="main-content">
+        <div class="header-machine">
+            <h1>Painel do Administrador</h1>
+        </div>
+        <div class="content-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn" onclick="showSection('clientes')">Cadastrar Clientes</button>
+                <button class="tab-btn" onclick="showSection('receitas')">Adicionar Receitas</button>
+                <button class="tab-btn" onclick="showSection('manuais')">Adicionar Manuais</button>
+                <button class="tab-btn" onclick="showSection('admins')">Administradores</button>
+            </div>
+            <div class="tab-content">
+                <!-- Administradores -->
+                <div id="admins-section" class="tab-pane" style="display:none;">
+                    <div class="table-container">
+                        <div class="table-header">Cadastrar Novo Administrador</div>
+                        <form class="admin-form" style="padding:24px;" method="post" action="/admin/cadastrar_admin">
+                            <label for="admin-username">Usuário (CPF ou nome)</label>
+                            <input type="text" id="admin-username" name="username" required>
+                            <label for="admin-password">Senha</label>
+                            <input type="password" id="admin-password" name="password" required>
+                            <button type="submit">Cadastrar Administrador</button>
+                        </form>
+                        <div class="table-header" style="margin-top:32px;">Administradores Cadastrados</div>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Usuário</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% if admins %}
+                                {% for a in admins %}
+                                <tr>
+                                    <td>{{ a.username }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-editar-admin" data-id="{{ a.id }}" data-username="{{ a.username }}">Editar</button>
+                                        <form method="post" action="/admin/excluir_admin/{{ a.id }}" style="display:inline;" onsubmit="return confirm('Excluir este administrador?');">
+                                            <button type="submit" class="btn btn-danger">Excluir</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="2">Nenhum administrador cadastrado.</td></tr>
+                            {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="clientes-section" class="tab-pane" style="display:none;">
+                    <div class="table-container">
+                        <div class="table-header">Cadastrar Novo Cliente</div>
+                        <form class="admin-form" style="padding:24px;" method="post" action="/admin/clientes/add">
+                            <label for="cliente-numserie">Número de Série</label>
+                            <input type="text" id="cliente-numserie" name="num_serie" required>
+                            <label for="cliente-empresa">Nome da Empresa</label>
+                            <input type="text" id="cliente-empresa" name="empresa" required>
+                            <label for="cliente-senha">Senha</label>
+                            <input type="password" id="cliente-senha" name="senha" required>
+                            <button type="submit">Cadastrar Cliente</button>
+                        </form>
+                        <div class="table-header" style="margin-top:32px;">Clientes Cadastrados</div>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Número de Série</th>
+                                    <th>Empresa</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% if clientes %}
+                                {% for c in clientes %}
+                                <tr>
+                                    <td>{{ c.num_serie }}</td>
+                                    <td>{{ c.empresa }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-editar-cliente" data-id="{{ c.id }}" data-num_serie="{{ c.num_serie }}" data-empresa="{{ c.empresa }}">Editar</button>
+                                        <form method="post" action="/admin/clientes/excluir/{{ c.id }}" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir este cliente?');">
+                                            <button type="submit" class="btn btn-danger">Excluir</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="3">Nenhum cliente cadastrado.</td></tr>
+                            {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="receitas-section" class="tab-pane" style="display:none;">
+                    <div class="table-container">
+                        <div class="table-header">Adicionar Receita</div>
+                        <form class="admin-form" style="padding:24px;" method="post" action="/admin/receitas/add">
+                            <label for="receita-nome">Nome da Receita</label>
+                            <input type="text" id="receita-nome" name="nome" required>
+                            <label for="receita-material">Nome do Material</label>
+                            <input type="text" id="receita-material" name="material" required>
+                            <label for="receita-maquina">Máquina</label>
+                            <select id="receita-maquina" name="maquina" required>
+                                <option value="">Selecione a máquina</option>
+                                <option value="nanowire">Nanowire</option>
+                                <option value="linha_resina">Linha de Resina</option>
+                                <option value="politriz">Politriz</option>
+                            </select>
+                            <label for="receita-grau-dureza">Grau de Dureza</label>
+                            <input type="text" id="receita-grau-dureza" name="grau_dureza" required>
+                            <label>Detalhes da Receita (planilha)</label>
+                            <div style="overflow-x:auto; max-width:100vw;">
+                                <table class="custom-table" style="min-width:1200px;">
+                                    <thead>
+                                        <tr>
+                                            <th>St.</th>
+                                            <th>Elevação Pós<br>mm/h</th>
+                                            <th>Elevação Vel.<br>n/min</th>
+                                            <th>Fio Veloc.<br>m/min</th>
+                                            <th>Alimentação<br>m</th>
+                                            <th>Retorno<br>m</th>
+                                            <th>Tensão A<br>n</th>
+                                            <th>Tensão B<br>n</th>
+                                            <th>Consumo por minuto</th>
+                                            <th>Período por minuto</th>
+                                            <th>Consumo total</th>
+                                            <th>Tempo de eliminação<br>min</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for i in range(1, 11) %}
+                                        <tr>
+                                            <td><input type="text" name="st_{{i}}"></td>
+                                            <td><input type="text" name="elevacao_pos_{{i}}"></td>
+                                            <td><input type="text" name="elevacao_vel_{{i}}"></td>
+                                            <td><input type="text" name="fio_veloc_{{i}}"></td>
+                                            <td><input type="text" name="alimentacao_{{i}}"></td>
+                                            <td><input type="text" name="retorno_{{i}}"></td>
+                                            <td><input type="text" name="tensao_a_{{i}}"></td>
+                                            <td><input type="text" name="tensao_b_{{i}}"></td>
+                                            <td><input type="text" name="consumo_min_{{i}}"></td>
+                                            <td><input type="text" name="periodo_min_{{i}}"></td>
+                                            <td><input type="text" name="consumo_total_{{i}}"></td>
+                                            <td><input type="text" name="tempo_eliminacao_{{i}}"></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <input type="hidden" id="receita-dados" name="dados">
+                            <button type="submit">Adicionar Receita</button>
+                        </form>
+                        <div style="margin-top:32px;">
+                            <form method="get" action="/admin/receitas">
+                                <input type="text" name="material" placeholder="Pesquisar por material" value="{{ material if material else '' }}">
+                                <button type="submit">Pesquisar</button>
+                            </form>
+                            <h3>Receitas Cadastradas</h3>
+                            <table class="custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Material</th>
+                                        <th>Máquina</th>
+                                        <th>Grau de Dureza</th>
+                                        <th>Dados</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% if receitas %}
+                                    {% for r in receitas %}
+                                    <tr>
+                                        <td>{{ r.nome }}</td>
+                                        <td>{{ r.material }}</td>
+                                        <td>{{ r.maquina }}</td>
+                                        <td>{{ r.grau_dureza }}</td>
+                                        <td>
+                                            <button type="button" class="btn btn-primary btn-visualizar" data-dados='{{ r.dados|e }}' data-nome="{{ r.nome }}">Visualizar</button>
+                                            <button type="button" class="btn btn-warning btn-editar-receita" data-id="{{ r.id }}" data-nome="{{ r.nome }}" data-material="{{ r.material }}" data-maquina="{{ r.maquina }}" data-grau_dureza="{{ r.grau_dureza }}" data-dados='{{ r.dados|e }}'>Editar</button>
+                                            <form method="post" action="/admin/receitas/excluir/{{ r.id }}" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir esta receita?');">
+                                                <button type="submit" class="btn btn-danger">Excluir</button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr><td colspan="5">Nenhuma receita cadastrada.</td></tr>
+                                {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div id="manuais-section" class="tab-pane" style="display:none;">
+                    <div class="table-container">
+                        <div class="table-header">Adicionar Manual</div>
+                        <form class="admin-form" style="padding:24px;" method="post" action="/admin/manuais" enctype="multipart/form-data">
+                            <label for="manual-titulo">Título do Manual</label>
+                            <input type="text" id="manual-titulo" name="titulo" required>
+                            <label for="manual-maquina">Máquina</label>
+                            <select id="manual-maquina" name="maquina" required>
+                                <option value="">Selecione a máquina</option>
+                                <option value="nanowire">Nanowire</option>
+                                <option value="linha_resina">Linha de Resina</option>
+                                <option value="politriz">Politriz</option>
+                            </select>
+                            <label for="manual-arquivo">Arquivo (PDF, XLS, etc)</label>
+                            <input type="file" id="manual-arquivo" name="arquivo" accept=".pdf,.xls,.xlsx" required>
+                            <button type="submit">Adicionar Manual</button>
+                        </form>
+                        <div class="table-header" style="margin-top:32px;">Manuais Cadastrados</div>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Máquina</th>
+                                    <th>Arquivo</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% if manuais %}
+                                {% for m in manuais %}
+                                <tr>
+                                    <td>{{ m.titulo }}</td>
+                                    <td>{{ m.maquina }}</td>
+                                    <td><a href="/manuais/{{ m.id }}/download" target="_blank">Ver Arquivo</a></td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-editar-manual" data-id="{{ m.id }}" data-titulo="{{ m.titulo }}" data-maquina="{{ m.maquina }}">Editar</button>
+                                        <form method="post" action="/admin/manuais/excluir/{{ m.id }}" style="display:inline;" onsubmit="return confirm('Tem certeza que deseja excluir este manual?');">
+                                            <button type="submit" class="btn btn-danger">Excluir</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Nenhum manual cadastrado.</td></tr>
+                            {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<!-- Modal de edição (estrutura base, será preenchida via JS) -->
+<div id="modal-editar" class="modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); align-items:center; justify-content:center; z-index:9999;">
+    <div class="modal-content" style="background:#fff; padding:32px; border-radius:12px; min-width:320px; max-width:90vw; position:relative;">
+        <span id="modal-editar-close" style="position:absolute; top:8px; right:16px; font-size:2rem; cursor:pointer;">&times;</span>
+        <div id="modal-editar-body"></div>
+    </div>
+</div>
+<script>
+// Função para criar tabela HTML a partir do JSON dos dados
+function criarTabelaPlanilha(dados) {
+    let html = '<div style="overflow-x:auto;"><table class="custom-table" style="min-width:1200px;">';
+    html += '<thead><tr>';
+    html += '<th>St.</th><th>Elevação Pós<br>mm/h</th><th>Elevação Vel.<br>n/min</th><th>Fio Veloc.<br>m/min</th><th>Alimentação<br>m</th><th>Retorno<br>m</th><th>Tensão A<br>n</th><th>Tensão B<br>n</th><th>Consumo por minuto</th><th>Período por minuto</th><th>Consumo total</th><th>Tempo de eliminação<br>min</th>';
+    html += '</tr></thead><tbody>';
+    for (let linha of dados) {
+        html += '<tr>';
+        for (let campo of linha) {
+            html += `<td>${campo}</td>`;
+        }
+        html += '</tr>';
+    }
+    html += '</tbody></table></div>';
+    return html;
+}
+
+// Modal simples
+function showModal(titulo, conteudo) {
+    let modalBg = document.createElement('div');
+    modalBg.style.position = 'fixed';
+    modalBg.style.top = 0;
+    modalBg.style.left = 0;
+    modalBg.style.width = '100vw';
+    modalBg.style.height = '100vh';
+    modalBg.style.background = 'rgba(0,0,0,0.4)';
+    modalBg.style.zIndex = 9999;
+    modalBg.onclick = function(e) { if (e.target === modalBg) document.body.removeChild(modalBg); };
+    let modal = document.createElement('div');
+    modal.style.background = '#fff';
+    modal.style.borderRadius = '16px';
+    modal.style.maxWidth = '90vw';
+    modal.style.maxHeight = '90vh';
+    modal.style.overflow = 'auto';
+    modal.style.margin = '40px auto';
+    modal.style.padding = '32px';
+    modal.innerHTML = `<h2 style='margin-top:0;'>${titulo}</h2>` + conteudo + '<br><button onclick="document.body.removeChild(this.parentNode.parentNode)" style="margin-top:16px;" class="btn btn-primary">Fechar</button>';
+    modalBg.appendChild(modal);
+    document.body.appendChild(modalBg);
+}
+// Monta o JSON da planilha antes de enviar o formulário de receitas
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('#receitas-section form.admin-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            // Montar array de arrays com os dados da planilha
+            const linhas = [];
+            for (let i = 1; i <= 10; i++) {
+                const linha = [
+                    form.querySelector(`[name=st_${i}]`).value,
+                    form.querySelector(`[name=elevacao_pos_${i}]`).value,
+                    form.querySelector(`[name=elevacao_vel_${i}]`).value,
+                    form.querySelector(`[name=fio_veloc_${i}]`).value,
+                    form.querySelector(`[name=alimentacao_${i}]`).value,
+                    form.querySelector(`[name=retorno_${i}]`).value,
+                    form.querySelector(`[name=tensao_a_${i}]`).value,
+                    form.querySelector(`[name=tensao_b_${i}]`).value,
+                    form.querySelector(`[name=consumo_min_${i}]`).value,
+                    form.querySelector(`[name=periodo_min_${i}]`).value,
+                    form.querySelector(`[name=consumo_total_${i}]`).value,
+                    form.querySelector(`[name=tempo_eliminacao_${i}]`).value
+                ];
+                linhas.push(linha);
+            }
+            // Preencher campo oculto com JSON
+            form.querySelector('#receita-dados').value = JSON.stringify(linhas);
+        });
+    }
+
+    // Botão visualizar dados da receita
+    document.querySelectorAll('.btn-visualizar').forEach(btn => {
+        btn.addEventListener('click', function() {
+            let dados = [];
+            try {
+                dados = JSON.parse(this.getAttribute('data-dados'));
+            } catch(e) {}
+            showModal('Planilha da Receita: ' + this.getAttribute('data-nome'), criarTabelaPlanilha(dados));
+        });
+    });
+
+    // Ativa a aba correta se aba_ativa estiver definida
+    var abaAtiva = "{{ aba_ativa|default('') }}";
+    if (abaAtiva === 'receitas' || abaAtiva === 'manuais' || abaAtiva === 'clientes' || abaAtiva === 'admins') {
+        showSection(abaAtiva);
+    }
+});
+function showSection(section) {
+    // Esconde todas as abas
+    document.querySelectorAll('.tab-pane').forEach(pane => pane.style.display = 'none');
+    // Remove active dos botões
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    // Mostra a aba selecionada
+    document.getElementById(section+'-section').style.display = 'block';
+    // Ativa o botão
+    const idx = section === 'clientes' ? 0 : section === 'receitas' ? 1 : 2;
+    document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+// Exibe a aba de receitas por padrão
+window.onload = function() { showSection('receitas'); };
+// Função para abrir modal de edição
+function abrirModalEditar(html) {
+    document.getElementById('modal-editar-body').innerHTML = html;
+    document.getElementById('modal-editar').style.display = 'flex';
+}
+document.getElementById('modal-editar-close').onclick = function() {
+    document.getElementById('modal-editar').style.display = 'none';
+};
+// Eventos para botões de editar (receitas, manuais, clientes)
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.btn-editar-receita').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const nome = this.dataset.nome;
+            const material = this.dataset.material;
+            const maquina = this.dataset.maquina;
+            const grau = this.dataset.grau_dureza;
+            let dados = [];
+            try { dados = JSON.parse(this.dataset.dados); } catch(e) {}
+            let tabela = `<table class='custom-table'><thead><tr><th>St.</th><th>Elevação Pós<br>mm/h</th><th>Elevação Vel.<br>n/min</th><th>Fio Veloc.<br>m/min</th><th>Alimentação<br>m</th><th>Retorno<br>m</th><th>Tensão A<br>n</th><th>Tensão B<br>n</th><th>Consumo por minuto</th><th>Período por minuto</th><th>Consumo total</th><th>Tempo de eliminação<br>min</th></tr></thead><tbody>`;
+            for(let i=0;i<10;i++){
+                let row = dados[i] || Array(12).fill('');
+                tabela += '<tr>';
+                for(let j=0;j<12;j++){
+                    tabela += `<td><input type='text' name='cell_${i}_${j}' value='${row[j]||''}'></td>`;
+                }
+                tabela += '</tr>';
+            }
+            tabela += '</tbody></table>';
+            abrirModalEditar(`
+                <h3>Editar Receita</h3>
+                <form method='post' action='/admin/receitas/editar/${id}' class='admin-form' id='form-editar-receita'>
+                    <label>Nome</label><input type='text' name='nome' value='${nome}' required><br>
+                    <label>Material</label><input type='text' name='material' value='${material}' required><br>
+                    <label>Máquina</label><input type='text' name='maquina' value='${maquina}' required><br>
+                    <label>Grau de Dureza</label><input type='text' name='grau_dureza' value='${grau}' required><br>
+                    <label>Detalhes da Receita (planilha)</label>
+                    ${tabela}
+                    <input type='hidden' name='dados' id='editar-receita-dados'>
+                    <button type='submit' class='btn btn-primary'>Salvar</button>
+                </form>
+            `);
+            setTimeout(function(){
+                document.getElementById('form-editar-receita').onsubmit = function(e){
+                    let linhas = [];
+                    for(let i=0;i<10;i++){
+                        let linha = [];
+                        for(let j=0;j<12;j++){
+                            linha.push(this[`cell_${i}_${j}`].value);
+                        }
+                        linhas.push(linha);
+                    }
+                    this.querySelector('#editar-receita-dados').value = JSON.stringify(linhas);
+                };
+            }, 100);
+        });
+    });
+    document.querySelectorAll('.btn-editar-manual').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const titulo = this.dataset.titulo;
+            const maquina = this.dataset.maquina;
+            abrirModalEditar(`
+                <h3>Editar Manual</h3>
+                <form method='post' action='/admin/manuais/editar/${id}' class='admin-form' enctype='multipart/form-data'>
+                    <label>Título</label><input type='text' name='titulo' value='${titulo}' required><br>
+                    <label>Máquina</label>
+                    <select name='maquina' required>
+                        <option value=''>Selecione a máquina</option>
+                        <option value='nanowire' ${maquina==='nanowire'?'selected':''}>Nanowire</option>
+                        <option value='linha_resina' ${maquina==='linha_resina'?'selected':''}>Linha de Resina</option>
+                        <option value='politriz' ${maquina==='politriz'?'selected':''}>Politriz</option>
+                    </select><br>
+                    <label>Arquivo (PDF, XLS, etc)</label><input type='file' name='arquivo'><br>
+                    <button type='submit' class='btn btn-primary'>Salvar</button>
+                </form>
+            `);
+        });
+    });
+
+    document.querySelectorAll('.btn-editar-admin').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const username = this.dataset.username;
+            abrirModalEditar(`
+                <h3>Editar Administrador</h3>
+                <form method='post' action='/admin/editar_admin/${id}' class='admin-form'>
+                    <label>Usuário</label><input type='text' name='username' value='${username}' required><br>
+                    <label>Nova Senha</label><input type='password' name='password' placeholder='Nova senha'><br>
+                    <button type='submit' class='btn btn-primary'>Salvar</button>
+                </form>
+            `);
+        });
+    });
+    document.querySelectorAll('.btn-editar-cliente').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const num_serie = this.dataset.num_serie;
+            const empresa = this.dataset.empresa;
+            abrirModalEditar(`
+                <h3>Editar Cliente</h3>
+                <form method='post' action='/admin/clientes/editar/${id}' class='admin-form'>
+                    <label>Número de Série</label><input type='text' name='num_serie' value='${num_serie}' required><br>
+                    <label>Empresa</label><input type='text' name='empresa' value='${empresa}' required><br>
+                    <label>Senha</label><input type='password' name='senha' placeholder='Nova senha'><br>
+                    <button type='submit' class='btn btn-primary'>Salvar</button>
+                </form>
+            `);
+        });
+    });
+});
+</script>
+</html>

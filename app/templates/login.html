@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keda | Login</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(31,59,122,0.15);
+            padding: 40px 20px 24px 20px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+        .login-container img {
+            width: 120px;
+            margin-bottom: 16px;
+        }
+        .login-container h2 {
+            margin-bottom: 24px;
+            color: #1f3b7a;
+            font-weight: 700;
+        }
+        .login-container label {
+            display: block;
+            text-align: left;
+            margin-bottom: 6px;
+            color: #2c5aa0;
+            font-weight: 600;
+        }
+        .login-container input, .login-container select {
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 10px 10px;
+            border: 1.5px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 16px;
+            transition: border 0.2s;
+        }
+        .login-container input:focus, .login-container select:focus {
+            border-color: #1f3b7a;
+            outline: none;
+        }
+        .login-container button {
+            width: 100%;
+            padding: 16px;
+            background: #1f3b7a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .login-container button:hover {
+            background: #2c5aa0;
+        }
+        @media (max-width: 900px) and (orientation: landscape) {
+            .login-container {
+                max-width: 70vw;
+                padding: 24px 10vw 20px 10vw;
+            }
+            .login-container input, .login-container select {
+                font-size: 15px;
+                padding: 10px 8px;
+            }
+            .login-container button {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 32px 10px 24px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="static/img/meta-og.jpg" alt="Logo Keda">
+        <h2>Login</h2>
+        {% if error %}
+        <div style="color: #c00; margin-bottom: 16px; font-weight: 600;">{{ error }}</div>
+        {% endif %}
+        <form method="post" action="/login">
+            <label for="tipo">Perfil</label>
+            <select id="tipo" name="tipo" required onchange="updateLabel()" style="width:100%;padding:12px 14px;border:1.5px solid #e9ecef;border-radius:8px;margin-bottom:18px;font-size:15px;">
+                <option value="cliente">Cliente</option>
+                <option value="admin">Administrador</option>
+            </select>
+            <label for="identificador" id="identificador-label">Número de Série</label>
+            <input type="text" id="identificador" name="identificador" required>
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <script>
+        function updateLabel() {
+            var tipo = document.getElementById('tipo').value;
+            var label = document.getElementById('identificador-label');
+            if (tipo === 'admin') {
+                label.textContent = 'CPF';
+                document.getElementById('identificador').placeholder = 'Digite o CPF';
+            } else {
+                label.textContent = 'Número de Série';
+                document.getElementById('identificador').placeholder = 'Digite o número de série';
+            }
+        }
+        document.getElementById('tipo').addEventListener('change', updateLabel);
+        window.onload = updateLabel;
+        </script>
+    </div>
+</body>
+</html>

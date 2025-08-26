@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Keda | Politriz</title>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo-emp">
+            <a href="/home">
+                <img src="static/img/Logo_Keda.png" alt="Logo Keda" width="500" height="500">
+            </a>
+        </div>
+        <ul class="menu">
+            <li>
+                <a href="/nanowire">
+                    <img src="static/img/nanowire.png" alt="Nanowire" class="icon">
+                    <span>Nanowire</span>
+                </a>
+            </li>
+            <li>
+                <a href="/linha_resina">
+                    <img src="static/img/linha_de_resina.png" alt="Linha de resina" class="icon">
+                    <span>Linha de Resina</span>
+                </a>
+            </li>
+            <li>
+                <a href="/politriz">
+                    <img src="static/img/politriz.png" alt="Politriz" class="icon">
+                    <span>Politriz</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        <div class="header-machine">
+            <h1><i class="fas fa-microchip me-2"></i>Politriz</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9; font-size: 1.1rem;">Sistema de gestão para processos Politriz</p>
+        </div>
+
+        <div class="content-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="receitas">
+                    <i class="fas fa-flask me-2"></i>Receitas
+                </button>
+                <button class="tab-btn" data-tab="manuais">
+                    <i class="fas fa-book me-2"></i>Manuais
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div id="receitas-tab" class="tab-pane active">
+                    <div class="search-container">
+                        <form method="get" style="display:flex;gap:8px;">
+                            <input type="text" name="material" class="search-input" placeholder="Pesquisar por material...">
+                            <button type="submit" class="tab-btn">Buscar</button>
+                        </form>
+                    </div>
+                    <div class="results-container">
+                        {% if receitas and receitas|length > 0 %}
+                            {% for r in receitas %}
+                                <div class="receita-block" style="margin-bottom:32px;">
+                                    <h4>{{ r.nome }} ({{ r.material }}) - Grau de Dureza: {{ r.grau_dureza }}</h4>
+                                    <div style="overflow-x:auto; max-width:100vw;">
+                                        <table class="custom-table" style="min-width:1200px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>St.</th>
+                                                    <th>Elevação Pós<br>mm/h</th>
+                                                    <th>Elevação Vel.<br>n/min</th>
+                                                    <th>Fio Veloc.<br>m/min</th>
+                                                    <th>Alimentação<br>m</th>
+                                                    <th>Retorno<br>m</th>
+                                                    <th>Tensão A<br>n</th>
+                                                    <th>Tensão B<br>n</th>
+                                                    <th>Consumo por minuto</th>
+                                                    <th>Período por minuto</th>
+                                                    <th>Consumo total</th>
+                                                    <th>Tempo de eliminação<br>min</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for linha in r.dados_planilha %}
+                                                <tr>
+                                                    {% for campo in linha %}
+                                                    <td>{{ campo }}</td>
+                                                    {% endfor %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                        <div class="no-search">
+                            <i class="fas fa-search"></i>
+                            <h3>Nenhuma receita cadastrada</h3>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div id="manuais-tab" class="tab-pane" style="display: none;">
+                    <div class="results-container">
+                        {% if manuais and manuais|length > 0 %}
+                            {% for m in manuais %}
+                                <div class="manual-block" style="margin-bottom:24px;">
+                                    <h4>{{ m.titulo }}</h4>
+                                    <a href="/static/uploads/{{ m.arquivo }}" class="btn btn-primary" target="_blank">Abrir PDF</a>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                        <div class="no-search">
+                            <i class="fas fa-book"></i>
+                            <h3>Nenhum manual cadastrado</h3>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Script simples para alternar abas Receitas/Manuais
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanes = document.querySelectorAll('.tab-pane');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanes.forEach(pane => pane.classList.remove('active'));
+                tabPanes.forEach(pane => pane.style.display = 'none');
+                this.classList.add('active');
+                const tab = this.getAttribute('data-tab');
+                const pane = document.getElementById(tab + '-tab');
+                if (pane) {
+                    pane.classList.add('active');
+                    pane.style.display = '';
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <title>Keda | Nanowire</title>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo-emp">
+            <a href="/home">
+                <img src="static/img/Logo_Keda.png" alt="Logo Keda" width="500" height="500">
+            </a>
+        </div>
+        <ul class="menu">
+            <li>
+                <a href="/nanowire">
+                    <img src="static/img/nanowire.png" alt="Nanowire" class="icon">
+                    <span>Nanowire</span>
+                </a>
+            </li>
+            <li>
+                <a href="/linha_resina">
+                    <img src="static/img/linha_de_resina.png" alt="Linha de resina" class="icon">
+                    <span>Linha de Resina</span>
+                </a>
+            </li>
+            <li>
+                <a href="/politriz">
+                    <img src="static/img/politriz.png" alt="Politriz" class="icon">
+                    <span>Politriz</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        <div class="header-machine">
+            <h1><i class="fas fa-microchip me-2"></i>Nanowire</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9; font-size: 1.1rem;">Sistema de gestão para processos Nanowire</p>
+        </div>
+
+        <div class="content-tabs">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="receitas">
+                    <i class="fas fa-flask me-2"></i>Receitas
+                </button>
+                <button class="tab-btn" data-tab="manuais">
+                    <i class="fas fa-book me-2"></i>Manuais
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div id="receitas-tab" class="tab-pane active">
+                    <div class="search-container">
+                        <form method="get" style="display:flex;gap:8px;">
+                            <input type="text" name="material" class="search-input" placeholder="Pesquisar por material...">
+                            <button type="submit" class="tab-btn">Buscar</button>
+                        </form>
+                    </div>
+                    <div class="results-container">
+                        {% if receitas and receitas|length > 0 %}
+                            {% for r in receitas %}
+                                <div class="receita-block" style="margin-bottom:32px;">
+                                    <h4>{{ r.nome }} ({{ r.material }}) - Grau de Dureza: {{ r.grau_dureza }}</h4>
+                                    <div style="overflow-x:auto; max-width:100vw;">
+                                        <table class="custom-table" style="min-width:1200px;">
+                                            <thead>
+                                                <tr>
+                                                    <th>St.</th>
+                                                    <th>Elevação Pós<br>mm/h</th>
+                                                    <th>Elevação Vel.<br>n/min</th>
+                                                    <th>Fio Veloc.<br>m/min</th>
+                                                    <th>Alimentação<br>m</th>
+                                                    <th>Retorno<br>m</th>
+                                                    <th>Tensão A<br>n</th>
+                                                    <th>Tensão B<br>n</th>
+                                                    <th>Consumo por minuto</th>
+                                                    <th>Período por minuto</th>
+                                                    <th>Consumo total</th>
+                                                    <th>Tempo de eliminação<br>min</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% for linha in r.dados_planilha %}
+                                                <tr>
+                                                    {% for campo in linha %}
+                                                    <td>{{ campo }}</td>
+                                                    {% endfor %}
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                        <div class="no-search">
+                            <i class="fas fa-search"></i>
+                            <h3>Nenhuma receita cadastrada</h3>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div id="manuais-tab" class="tab-pane" style="display: none;">
+                    <div class="results-container">
+                        {% if manuais and manuais|length > 0 %}
+                            {% for m in manuais %}
+                                <div class="manual-block" style="margin-bottom:24px;">
+                                    <h4>{{ m.titulo }}</h4>
+                                    <a href="/static/uploads/{{ m.arquivo }}" class="btn btn-primary" target="_blank">Abrir PDF</a>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                        <div class="no-search">
+                            <i class="fas fa-book"></i>
+                            <h3>Nenhum manual cadastrado</h3>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        const nanowireManuaisSimples = [
+            { titulo: "Manual de Operação Nanowire", arquivo: "static/manuais/manual_operacao_nanowire.pdf" },
+            { titulo: "Manual de Manutenção Nanowire", arquivo: "static/manuais/manual_manutencao_nanowire.pdf" }
+        ];
+
+        // Função para renderizar a tabela de manuais
+        function renderManuaisTable() {
+            const tbody = document.getElementById('manuaisTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = nanowireManuaisSimples.map(manual => `
+                <tr>
+                    <td>${manual.titulo}</td>
+                    <td><a href="${manual.arquivo}" class="btn btn-primary" download>Baixar</a></td>
+                </tr>
+            `).join('');
+        }
+        // Dados das receitas Nanowire
+        const nanowireReceitas = [
+            {
+                name: "Receitas de Crescimento Básico",
+                data: [
+                    ["NW-001", "Silício", "99.9%", "10nm", "500°C", "2h", "N2", "Alta", "Aprovado", "12/08/2024", "João Silva", "Lote A123"],
+                    ["NW-002", "Germânio", "99.5%", "15nm", "450°C", "1.5h", "Ar", "Média", "Pendente", "11/08/2024", "Maria Costa", "Lote B456"],
+                    ["NW-003", "Silício", "99.8%", "8nm", "520°C", "2.2h", "N2", "Alta", "Aprovado", "10/08/2024", "Pedro Santos", "Lote C789"],
+                    ["NW-004", "GaAs", "99.7%", "12nm", "480°C", "1.8h", "H2", "Média", "Teste", "09/08/2024", "Lucas Ferreira", "Lote D456"]
+                ]
+            },
+            {
+                name: "Receitas Avançadas CVD",
+                data: [
+                    ["NW-ADV-001", "GaAs", "99.99%", "5nm", "600°C", "3h", "H2", "Muito Alta", "Aprovado", "08/08/2024", "Ana Oliveira", "Lote E012"],
+                    ["NW-ADV-002", "InP", "99.95%", "7nm", "580°C", "2.8h", "N2", "Alta", "Aprovado", "07/08/2024", "Carlos Lima", "Lote F345"],
+                    ["NW-ADV-003", "GaN", "99.9%", "12nm", "650°C", "4h", "NH3", "Muito Alta", "Teste", "06/08/2024", "Rita Souza", "Lote G678"]
+                ]
+            }
+        ];
+
+        // Dados dos manuais Nanowire
+        const nanowireManuais = [
+            {
+                name: "Manuais de Operação",
+                data: [
+                    ["MAN-001", "Setup Inicial", "v2.1", "Configuração", "PDF", "15MB", "Português", "Público", "Ativo", "15/08/2024", "Tech Team", "DOC-A001"],
+                    ["MAN-002", "Manutenção Preventiva", "v1.8", "Manutenção", "PDF", "22MB", "Português", "Técnico", "Ativo", "12/08/2024", "Eng. Silva", "DOC-A002"],
+                    ["MAN-003", "Troubleshooting", "v3.0", "Suporte", "PDF", "31MB", "Português", "Técnico", "Ativo", "10/08/2024", "Suporte", "DOC-A003"]
+                ]
+            },
+            {
+                name: "Especificações Técnicas",
+                data: [
+                    ["SPEC-001", "Parâmetros CVD", "v1.5", "Especificação", "PDF", "8MB", "Inglês", "Restrito", "Ativo", "08/08/2024", "P&D", "DOC-B001"],
+                    ["SPEC-002", "Limites Operacionais", "v2.2", "Especificação", "XLS", "3MB", "Português", "Técnico", "Ativo", "05/08/2024", "Qualidade", "DOC-B002"]
+                ]
+            }
+        ];
+
+        // Headers das tabelas (12 colunas)
+        const tableHeaders = [
+            "ID", "Material/Título", "Pureza/Versão", "Tamanho/Tipo", "Temperatura/Formato", "Tempo/Tamanho", "Atmosfera/Idioma", "Qualidade/Acesso", "Status", "Data", "Operador/Autor", "Lote/Código"
+        ];
+
+        let currentTab = 'receitas';
+
+        // Função para alternar abas
+        function switchTab(tabName) {
+            // Atualizar botões
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            // Atualizar conteúdo
+            document.querySelectorAll('.tab-pane').forEach(pane => {
+                pane.style.display = 'none';
+            });
+            document.getElementById(`${tabName}-tab`).style.display = 'block';
+
+            currentTab = tabName;
+        }
+
+        // Função para pesquisar
+        function searchContent(searchTerm, contentType) {
+            const resultsContainer = document.getElementById(`${contentType}Results`);
+            const data = contentType === 'receitas' ? nanowireReceitas : nanowireManuais;
+            
+            if (!searchTerm.trim()) {
+                resultsContainer.innerHTML = `
+                    <div class="no-search">
+                        <i class="fas fa-search"></i>
+                        <h3>Pesquise por ${contentType}</h3>
+                        <p>Digite na barra de pesquisa para encontrar ${contentType} específicas</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let hasResults = false;
+            let resultsHTML = '';
+
+            data.forEach(category => {
+                const filteredData = category.data.filter(row => 
+                    row.some(cell => 
+                        cell.toString().toLowerCase().includes(searchTerm.toLowerCase())
+                    )
+                );
+
+                if (filteredData.length > 0) {
+                    hasResults = true;
+                    resultsHTML += createTableHTML(category.name, filteredData);
+                }
+            });
+
+            if (!hasResults) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h4>Nenhum resultado encontrado</h4>
+                        <p>Tente ajustar os termos de pesquisa</p>
+                    </div>
+                `;
+            } else {
+                resultsContainer.innerHTML = resultsHTML;
+            }
+        }
+
+        // Função para criar HTML da tabela
+        function createTableHTML(tableName, data) {
+            let tableHTML = `
+                <div class="table-container">
+                    <div class="table-header">
+                        <i class="fas fa-table me-2"></i>${tableName}
+                        <span class="badge bg-light text-dark ms-2">${data.length} resultado${data.length !== 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>`;
+            const newHeaders = [
+                "ID", "Material/Título", "Pureza/Versão", "Tamanho/Tipo", "Temperatura/Formato", "Tempo/Tamanho", "Atmosfera/Idioma", "Qualidade/Acesso", "Status", "Data", "Operador/Autor", "Lote/Código"
+            ];
+            newHeaders.forEach(header => {
+                tableHTML += `<th>${header}</th>`;
+            });
+            tableHTML += `</tr></thead><tbody>`;
+            // Garantir 10 linhas
+            for (let i = 0; i < 10; i++) {
+                let row = data[i] || [];
+                tableHTML += '<tr>';
+                for (let j = 0; j < 12; j++) {
+                    let cell = row[j] || '';
+                    tableHTML += `<td><input type="text" name="receita_${i+1}_${j+1}" value="${cell}" style="width:100%;"></td>`;
+                }
+                tableHTML += '</tr>';
+            }
+            tableHTML += `</tbody></table></div></div>`;
+            return tableHTML;
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    switchTab(tabName);
+                    if(tabName === 'manuais' && typeof renderManuaisTable === 'function') renderManuaisTable();
+                });
+            });
+
+            // Search inputs
+            document.getElementById('searchInputReceitas').addEventListener('input', function(e) {
+                searchContent(e.target.value, 'receitas');
+            });
+
+            document.getElementById('searchInputManuais').addEventListener('input', function(e) {
+                searchContent(e.target.value, 'manuais');
+            });
+        });
+    </script>
+</body>
+</html>
