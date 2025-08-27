@@ -11,12 +11,12 @@ from ..database import SessionLocal
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
-# Rota raiz mostra tela de login
+
 @router.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
     return templates.TemplateResponse("login.html", {"request": request})
 
-# ...demais rotas...
+
 
 def get_db():
     db = SessionLocal()
@@ -25,7 +25,7 @@ def get_db():
     finally:
         db.close()
 
-# Exclusão de administrador
+
 @router.post("/admin/excluir_admin/{admin_id}", response_class=HTMLResponse)
 async def excluir_admin(admin_id: int, request: Request, db: Session = Depends(get_db)):
     from ..models import User
@@ -35,7 +35,7 @@ async def excluir_admin(admin_id: int, request: Request, db: Session = Depends(g
         db.commit()
     return RedirectResponse(url="/admin?aba_ativa=admins", status_code=303)
 
-# Cadastro de novo admin
+
 @router.post("/admin/cadastrar_admin", response_class=HTMLResponse)
 async def cadastrar_admin(request: Request, username: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)):
     user_repo = UserRepository()

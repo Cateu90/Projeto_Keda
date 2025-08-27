@@ -15,7 +15,7 @@ export default function App() {
         ) : (
           <>
             <WebView
-              source={{ uri: 'https://SEU-URL-DO-RAILWAY' }}
+              source={{ uri: 'https://stoc-web-mobile.onrender.com' }}
               style={styles.webview}
               onLoad={handleLoad}
               onError={handleError}
