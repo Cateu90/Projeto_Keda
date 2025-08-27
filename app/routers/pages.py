@@ -7,8 +7,6 @@ from sqlalchemy.orm import Session
 import json
 from ..services.auth_service import AuthService
 from ..database import SessionLocal
-from ..repositories.user_repository import UserRepository
-from ..schemas.user import UserCreate
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
