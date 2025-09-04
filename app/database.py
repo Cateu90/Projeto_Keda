@@ -15,6 +15,7 @@ if database_url:
 	if database_url.startswith("mysql://"):
 		database_url = database_url.replace("mysql://", "mysql+pymysql://", 1)
 	SQLALCHEMY_DATABASE_URL = database_url
+	print(f"Usando DATABASE_URL: {database_url[:50]}...")  # Log para debug
 else:
 	# Fallback para desenvolvimento local
 	DB_USER = os.getenv("DB_USER", "root")
@@ -26,6 +27,7 @@ else:
 	encoded_user = quote_plus(DB_USER)
 	encoded_pass = quote_plus(DB_PASS)
 	SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{encoded_user}:{encoded_pass}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+	print(f"Usando fallback local: {DB_HOST}:{DB_PORT}/{DB_NAME}")  # Log para debug
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
