@@ -22,7 +22,7 @@ export default function App() {
           <Text style={styles.subtitle}>Para testar no mobile, use o Expo Go</Text>
           <TouchableOpacity 
             style={styles.button} 
-            onPress={() => window.open('http://localhost:8000', '_blank')}
+            onPress={() => window.open('https://web-production-7c77.up.railway.app/', '_blank')}
           >
             <Text style={styles.buttonText}>Abrir Aplicação Web</Text>
           </TouchableOpacity>
@@ -43,7 +43,7 @@ export default function App() {
       ) : (
         <>
           <WebView
-            source={{ uri: 'http://192.168.3.46:8000' }}
+            source={{ uri: 'https://web-production-7c77.up.railway.app/' }}
             style={styles.webview}
             onLoad={handleLoad}
             onError={handleError}
