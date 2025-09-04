@@ -33,3 +33,17 @@ engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
+
+# Criar tabelas automaticamente quando a aplicação iniciar
+def create_tables():
+    """Criar todas as tabelas no banco de dados"""
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("✅ Tabelas criadas com sucesso!")
+        return True
+    except Exception as e:
+        print(f"❌ Erro ao criar tabelas: {e}")
+        return False
+
+# Executar criação de tabelas na importação
+create_tables()
