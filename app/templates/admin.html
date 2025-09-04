@@ -22,6 +22,8 @@
         .admin-form select,
         .admin-form textarea {
             width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
             padding: 12px 16px;
             border: 1.5px solid #e0e6ed;
             border-radius: 12px;
@@ -152,13 +154,12 @@
         </div>
         <div class="content-tabs">
             <div class="tab-buttons">
-                <button class="tab-btn" onclick="showSection('clientes')">Cadastrar Clientes</button>
-                <button class="tab-btn" onclick="showSection('receitas')">Adicionar Receitas</button>
-                <button class="tab-btn" onclick="showSection('manuais')">Adicionar Manuais</button>
+                <button class="tab-btn" onclick="showSection('clientes')">Clientes</button>
+                <button class="tab-btn" onclick="showSection('receitas')">Receitas</button>
+                <button class="tab-btn" onclick="showSection('manuais')">Manuais</button>
                 <button class="tab-btn" onclick="showSection('admins')">Administradores</button>
             </div>
             <div class="tab-content">
-                <!-- Administradores -->
                 <div id="admins-section" class="tab-pane" style="display:none;">
                     <div class="table-container">
                         <div class="table-header">Cadastrar Novo Administrador</div>
@@ -341,21 +342,44 @@
                 </div>
                 <div id="manuais-section" class="tab-pane" style="display:none;">
                     <div class="table-container">
-                        <div class="table-header">Adicionar Manual</div>
-                        <form class="admin-form" style="padding:24px;" method="post" action="/admin/manuais" enctype="multipart/form-data">
-                            <label for="manual-titulo">Título do Manual</label>
-                            <input type="text" id="manual-titulo" name="titulo" required>
-                            <label for="manual-maquina">Máquina</label>
-                            <select id="manual-maquina" name="maquina" required>
-                                <option value="">Selecione a máquina</option>
-                                <option value="nanowire">Nanowire</option>
-                                <option value="linha_resina">Linha de Resina</option>
-                                <option value="politriz">Politriz</option>
-                            </select>
-                            <label for="manual-arquivo">Arquivo (PDF, XLS, etc)</label>
-                            <input type="file" id="manual-arquivo" name="arquivo" accept=".pdf,.xls,.xlsx" required>
-                            <button type="submit">Adicionar Manual</button>
-                        </form>
+                        <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+                            <div style="flex:1; min-width:320px;">
+                                <div class="table-header">Adicionar Manual (PDF)</div>
+                                <form class="admin-form" style="padding:24px;" method="post" action="/admin/manuais" enctype="multipart/form-data">
+                                    <label for="manual-titulo">Título do Manual</label>
+                                    <input type="text" id="manual-titulo" name="titulo" required>
+                                    <label for="manual-maquina">Máquina</label>
+                                    <select id="manual-maquina" name="maquina" required>
+                                        <option value="">Selecione a máquina</option>
+                                        <option value="nanowire">Nanowire</option>
+                                        <option value="linha_resina">Linha de Resina</option>
+                                        <option value="politriz">Politriz</option>
+                                    </select>
+                                    <label for="manual-arquivo">Arquivo (PDF, XLS, etc)</label>
+                                    <input type="file" id="manual-arquivo" name="arquivo" accept=".pdf,.xls,.xlsx" required>
+                                    <button type="submit">Adicionar Manual</button>
+                                </form>
+                            </div>
+                            <div style="flex:1; min-width:320px;">
+                                <div class="table-header">Adicionar Vídeo</div>
+                                <form class="admin-form" style="padding:24px;" method="post" action="/admin/videos/add">
+                                    <label for="video-titulo">Título do Vídeo</label>
+                                    <input type="text" id="video-titulo" name="titulo" required>
+                                    <label for="video-maquina">Máquina</label>
+                                    <select id="video-maquina" name="maquina" required>
+                                        <option value="">Selecione a máquina</option>
+                                        <option value="nanowire">Nanowire</option>
+                                        <option value="linha_resina">Linha de Resina</option>
+                                        <option value="politriz">Politriz</option>
+                                    </select>
+                                    <label for="video-url">URL do Vídeo (YouTube, Vimeo...)</label>
+                                    <input type="text" id="video-url" name="url" required>
+                                    <label for="video-descricao">Descrição</label>
+                                    <textarea id="video-descricao" name="descricao" rows="2"></textarea>
+                                    <button type="submit">Adicionar Vídeo</button>
+                                </form>
+                            </div>
+                        </div>
                         <div class="table-header" style="margin-top:32px;">Manuais Cadastrados</div>
                         <table class="custom-table">
                             <thead>
@@ -383,6 +407,34 @@
                                 {% endfor %}
                             {% else %}
                                 <tr><td colspan="4">Nenhum manual cadastrado.</td></tr>
+                            {% endif %}
+                            </tbody>
+                        </table>
+                        <div class="table-header" style="margin-top:32px;">Vídeos Cadastrados</div>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>URL</th>
+                                    <th>Descrição</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {% if videos %}
+                                {% for v in videos %}
+                                <tr>
+                                    <td>{{ v.titulo }}</td>
+                                    <td><a href="{{ v.url }}" target="_blank">Ver vídeo</a></td>
+                                    <td>{{ v.descricao }}</td>
+                                    <td>
+                                        <button type="button" class="btn btn-warning btn-editar-video" data-id="{{ v.id }}" data-titulo="{{ v.titulo }}" data-url="{{ v.url }}" data-descricao="{{ v.descricao }}" data-maquina="{{ v.maquina }}">Editar</button>
+                                        <a href="/admin/videos/delete/{{ v.id }}" class="btn btn-danger" style="background: linear-gradient(90deg, #c0392b 60%, #e74c3c 100%); color: #fff; border: none; border-radius: 24px; padding: 12px 32px; font-size: 1rem; font-weight: 600; box-shadow: 0 2px 8px rgba(192,57,43,0.10); transition: background 0.2s, box-shadow 0.2s, color 0.2s; cursor: pointer; margin-left:8px; text-decoration:none;" onmouseover="this.style.background='#e74c3c'" onmouseout="this.style.background='linear-gradient(90deg, #c0392b 60%, #e74c3c 100%)'" onclick="return confirm('Tem certeza que deseja excluir este vídeo?')">Excluir</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="4">Nenhum vídeo cadastrado.</td></tr>
                             {% endif %}
                             </tbody>
                         </table>
@@ -531,10 +583,10 @@ document.addEventListener('DOMContentLoaded', function() {
             abrirModalEditar(`
                 <h3>Editar Receita</h3>
                 <form method='post' action='/admin/receitas/editar/${id}' class='admin-form' id='form-editar-receita'>
-                    <label>Nome</label><input type='text' name='nome' value='${nome}' required><br>
-                    <label>Material</label><input type='text' name='material' value='${material}' required><br>
-                    <label>Máquina</label><input type='text' name='maquina' value='${maquina}' required><br>
-                    <label>Grau de Dureza</label><input type='text' name='grau_dureza' value='${grau}' required><br>
+                    <label>Nome</label><input type='text' name='nome' value='${nome || ''}' required><br>
+                    <label>Material</label><input type='text' name='material' value='${material || ''}' required><br>
+                    <label>Máquina</label><input type='text' name='maquina' value='${maquina || ''}' required><br>
+                    <label>Grau de Dureza</label><input type='text' name='grau_dureza' value='${grau || ''}' required><br>
                     <label>Detalhes da Receita (planilha)</label>
                     ${tabela}
                     <input type='hidden' name='dados' id='editar-receita-dados'>
@@ -556,38 +608,16 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 100);
         });
     });
-    document.querySelectorAll('.btn-editar-manual').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const id = this.dataset.id;
-            const titulo = this.dataset.titulo;
-            const maquina = this.dataset.maquina;
-            abrirModalEditar(`
-                <h3>Editar Manual</h3>
-                <form method='post' action='/admin/manuais/editar/${id}' class='admin-form' enctype='multipart/form-data'>
-                    <label>Título</label><input type='text' name='titulo' value='${titulo}' required><br>
-                    <label>Máquina</label>
-                    <select name='maquina' required>
-                        <option value=''>Selecione a máquina</option>
-                        <option value='nanowire' ${maquina==='nanowire'?'selected':''}>Nanowire</option>
-                        <option value='linha_resina' ${maquina==='linha_resina'?'selected':''}>Linha de Resina</option>
-                        <option value='politriz' ${maquina==='politriz'?'selected':''}>Politriz</option>
-                    </select><br>
-                    <label>Arquivo (PDF, XLS, etc)</label><input type='file' name='arquivo'><br>
-                    <button type='submit' class='btn btn-primary'>Salvar</button>
-                </form>
-            `);
-        });
-    });
-
+    // Modal edição de administrador
     document.querySelectorAll('.btn-editar-admin').forEach(btn => {
         btn.addEventListener('click', function() {
             const id = this.dataset.id;
-            const username = this.dataset.username;
+            const username = this.dataset.username || '';
             abrirModalEditar(`
                 <h3>Editar Administrador</h3>
                 <form method='post' action='/admin/editar_admin/${id}' class='admin-form'>
-                    <label>Usuário</label><input type='text' name='username' value='${username}' required><br>
-                    <label>Nova Senha</label><input type='password' name='password' placeholder='Nova senha'><br>
+                    <label>Usuário (CPF ou nome)</label><input type='text' name='username' value='${username}' required><br>
+                    <label>Senha</label><input type='password' name='password' placeholder='Nova senha'><br>
                     <button type='submit' class='btn btn-primary'>Salvar</button>
                 </form>
             `);
@@ -604,6 +634,57 @@ document.addEventListener('DOMContentLoaded', function() {
                     <label>Número de Série</label><input type='text' name='num_serie' value='${num_serie}' required><br>
                     <label>Empresa</label><input type='text' name='empresa' value='${empresa}' required><br>
                     <label>Senha</label><input type='password' name='senha' placeholder='Nova senha'><br>
+                    <button type='submit' class='btn btn-primary'>Salvar</button>
+                </form>
+            `);
+        });
+    });
+
+    // Modal edição de vídeo
+    document.querySelectorAll('.btn-editar-video').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const titulo = this.dataset.titulo || '';
+            const url = this.dataset.url || '';
+            const descricao = this.dataset.descricao || '';
+            const maquina = this.dataset.maquina || '';
+            abrirModalEditar(`
+                <h3>Editar Vídeo</h3>
+                <form method='post' action='/admin/videos/edit/${id}' class='admin-form'>
+                    <label>Título</label><input type='text' name='titulo' value='${titulo}' required><br>
+                    <label>Máquina</label>
+                    <select name='maquina' required>
+                        <option value=''>Selecione a máquina</option>
+                        <option value='nanowire' ${maquina==='nanowire'?'selected':''}>Nanowire</option>
+                        <option value='linha_resina' ${maquina==='linha_resina'?'selected':''}>Linha de Resina</option>
+                        <option value='politriz' ${maquina==='politriz'?'selected':''}>Politriz</option>
+                    </select><br>
+                    <label>URL do Vídeo</label><input type='text' name='url' value='${url}' required><br>
+                    <label>Descrição</label><textarea name='descricao' rows='2'>${descricao}</textarea><br>
+                    <button type='submit' class='btn btn-primary'>Salvar</button>
+                </form>
+            `);
+        });
+    });
+
+    // Modal edição de manual
+    document.querySelectorAll('.btn-editar-manual').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const titulo = this.dataset.titulo || '';
+            const maquina = this.dataset.maquina || '';
+            abrirModalEditar(`
+                <h3>Editar Manual</h3>
+                <form method='post' action='/admin/manuais/editar/${id}' class='admin-form' enctype='multipart/form-data'>
+                    <label>Título do Manual</label><input type='text' name='titulo' value='${titulo}' required><br>
+                    <label>Máquina</label>
+                    <select name='maquina' required>
+                        <option value=''>Selecione a máquina</option>
+                        <option value='nanowire' ${maquina==='nanowire'?'selected':''}>Nanowire</option>
+                        <option value='linha_resina' ${maquina==='linha_resina'?'selected':''}>Linha de Resina</option>
+                        <option value='politriz' ${maquina==='politriz'?'selected':''}>Politriz</option>
+                    </select><br>
+                    <label>Arquivo (PDF, XLS, etc)</label><input type='file' name='arquivo' accept='.pdf,.xls,.xlsx'><br>
                     <button type='submit' class='btn btn-primary'>Salvar</button>
                 </form>
             `);

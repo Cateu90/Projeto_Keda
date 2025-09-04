@@ -1,0 +1,49 @@
+# Arquivos de desenvolvimento
+.env
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Arquivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Arquivos de teste
+test_*
+*_test.py
+tests/
+
+# Arquivos do React Native (não precisamos no Railway)
+projeto-keda-mobile/
+node_modules/
+
+# Arquivos SQLite locais
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos de upload local
+app/static/uploads/

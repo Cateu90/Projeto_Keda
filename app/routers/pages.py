@@ -6,6 +6,8 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 import json
 from ..services.auth_service import AuthService
+from ..repositories.user_repository import UserRepository
+from ..schemas.user import UserCreate
 from ..database import SessionLocal
 
 router = APIRouter()
@@ -110,11 +112,12 @@ async def home_cliente(request: Request):
 
 @router.get("/admin", response_class=HTMLResponse)
 async def admin_page(request: Request, db: Session = Depends(get_db), aba_ativa: str = "receitas"):
-    from ..models import Receita, Manual, Cliente, User
+    from ..models import Receita, Manual, Cliente, User, Video
     receitas = db.query(Receita).all()
     manuais = db.query(Manual).all()
     clientes = db.query(Cliente).all()
     admins = db.query(User).filter(User.is_admin == True).all()
+    videos = db.query(Video).all()
     return templates.TemplateResponse(
         "admin.html",
         {
@@ -123,6 +126,7 @@ async def admin_page(request: Request, db: Session = Depends(get_db), aba_ativa:
             "manuais": manuais,
             "clientes": clientes,
             "admins": admins,
+            "videos": videos,
             "aba_ativa": aba_ativa
         }
     )
@@ -159,9 +163,8 @@ async def editar_cliente(cliente_id: int, request: Request, num_serie: str = For
 
 @router.get("/linha_resina", response_class=HTMLResponse)
 async def linha_resina_page(request: Request, db: Session = Depends(get_db)):
-    from ..models import Receita, Manual
+    from ..models import Receita, Manual, Video
     receitas = db.query(Receita).filter(Receita.maquina == "linha_resina").all()
-    # Converter JSON string para lista para exibir planilha
     for r in receitas:
         try:
             import json
@@ -169,12 +172,13 @@ async def linha_resina_page(request: Request, db: Session = Depends(get_db)):
         except Exception:
             r.dados_planilha = []
     manuais = db.query(Manual).filter(Manual.maquina == "linha_resina").all()
-    return templates.TemplateResponse("linha_resina.html", {"request": request, "receitas": receitas, "manuais": manuais})
+    videos = db.query(Video).filter((Video.maquina == "linha_resina") | (Video.maquina == None)).all()
+    return templates.TemplateResponse("linha_resina.html", {"request": request, "receitas": receitas, "manuais": manuais, "videos": videos})
 
 
 @router.get("/nanowire", response_class=HTMLResponse)
 async def nanowire_page(request: Request, db: Session = Depends(get_db)):
-    from ..models import Receita, Manual
+    from ..models import Receita, Manual, Video
     receitas = db.query(Receita).filter(Receita.maquina == "nanowire").all()
     for r in receitas:
         try:
@@ -183,12 +187,13 @@ async def nanowire_page(request: Request, db: Session = Depends(get_db)):
         except Exception:
             r.dados_planilha = []
     manuais = db.query(Manual).filter(Manual.maquina == "nanowire").all()
-    return templates.TemplateResponse("nanowire.html", {"request": request, "receitas": receitas, "manuais": manuais})
+    videos = db.query(Video).filter((Video.maquina == "nanowire") | (Video.maquina == None)).all()
+    return templates.TemplateResponse("nanowire.html", {"request": request, "receitas": receitas, "manuais": manuais, "videos": videos})
 
 
 @router.get("/politriz", response_class=HTMLResponse)
 async def politriz_page(request: Request, db: Session = Depends(get_db)):
-    from ..models import Receita, Manual
+    from ..models import Receita, Manual, Video
     receitas = db.query(Receita).filter(Receita.maquina == "politriz").all()
     for r in receitas:
         try:
@@ -197,4 +202,5 @@ async def politriz_page(request: Request, db: Session = Depends(get_db)):
         except Exception:
             r.dados_planilha = []
     manuais = db.query(Manual).filter(Manual.maquina == "politriz").all()
-    return templates.TemplateResponse("politriz.html", {"request": request, "receitas": receitas, "manuais": manuais})
+    videos = db.query(Video).filter((Video.maquina == "politriz") | (Video.maquina == None)).all()
+    return templates.TemplateResponse("politriz.html", {"request": request, "receitas": receitas, "manuais": manuais, "videos": videos})

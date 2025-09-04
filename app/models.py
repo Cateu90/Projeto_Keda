@@ -28,9 +28,19 @@ class User(Base):
     is_admin = Column(Boolean, default=False)
 
 
+
 class Cliente(Base):
     __tablename__ = "clientes"
     id = Column(Integer, primary_key=True, index=True)
     num_serie = Column(String(255), unique=True, index=True)
     empresa = Column(String(255))
     senha = Column(String(255))
+
+# Modelo para vídeos
+class Video(Base):
+    __tablename__ = "videos"
+    id = Column(Integer, primary_key=True, index=True)
+    titulo = Column(String(255), nullable=False)
+    url = Column(String(255), nullable=False)  # Link do vídeo (YouTube, Vimeo, etc)
+    descricao = Column(String(255), nullable=True)
+    maquina = Column(String(255), nullable=True)  # Máquina relacionada (opcional)

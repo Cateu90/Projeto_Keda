@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vídeos</h2>
+<a href="/admin/videos/add" class="btn btn-primary">Adicionar Vídeo</a>
+<table class="custom-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>URL</th>
+            <th>Descrição</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for video in videos %}
+        <tr>
+            <td>{{ video.id }}</td>
+            <td>{{ video.titulo }}</td>
+            <td><a href="{{ video.url }}" target="_blank">Ver vídeo</a></td>
+            <td>{{ video.descricao }}</td>
+            <td>
+                <a href="/admin/videos/edit/{{ video.id }}" class="btn btn-warning" style="border-radius:18px; padding:8px 20px; font-size:1rem; margin-right:8px; text-decoration:none;">Editar</a>
+                <a href="/admin/videos/delete/{{ video.id }}" class="btn btn-danger" style="border-radius:18px; padding:8px 20px; font-size:1rem; text-decoration:none;" onclick="return confirm('Tem certeza que deseja excluir este vídeo?')">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

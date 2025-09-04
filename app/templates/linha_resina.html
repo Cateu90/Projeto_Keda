@@ -123,6 +123,25 @@
                             <h3>Nenhum manual cadastrado</h3>
                         </div>
                         {% endif %}
+
+                        <hr style="margin:32px 0;">
+                        <h3 style="margin-bottom:16px;">Vídeos</h3>
+                        {% if videos and videos|length > 0 %}
+                            <div class="videos-list">
+                                {% for v in videos %}
+                                    <div class="manual-block" style="margin-bottom:24px;">
+                                        <h4>{{ v.titulo }}</h4>
+                                        <a href="{{ v.url }}" class="btn btn-primary" target="_blank">Assistir Vídeo</a>
+                                        {% if v.descricao %}<p style="margin-top:8px;">{{ v.descricao }}</p>{% endif %}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                        <div class="no-search">
+                            <i class="fas fa-video"></i>
+                            <h3>Nenhum vídeo cadastrado</h3>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
