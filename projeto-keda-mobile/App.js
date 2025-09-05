@@ -271,27 +271,6 @@ export default function App() {
                     }
                     
                     .admin-form button:hover,
-                    .admin-form input[type="submit"]:hover {
-                      transform: translateY(-2px) !important;
-                      box-shadow: 0 6px 20px rgba(31,59,122,0.4) !important;
-                    }
-                    
-                    /* Tabelas otimizadas com melhor visualização */
-                    table,
-                    .custom-table {
-                      width: 100% !important;
-                      border-collapse: separate !important;
-                      border-spacing: 0 !important;
-                      background: white !important;
-                      border-radius: 12px !important;
-                      overflow: hidden !important;
-                      box-shadow: 0 4px 20px rgba(0,0,0,0.08) !important;
-                      margin: 20px 0 !important;
-                    }
-                    
-                    table th,
-                    .custom-table th {
-                      background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%) !important;
                       color: white !important;
                       padding: 20px 18px !important;
                       font-size: 15px !important;
@@ -605,114 +584,145 @@ export default function App() {
                       border-bottom: 1px solid #dee2e6 !important;
                     }
                     
-                    .nav-tabs .nav-link {
-                      font-size: 13px !important;
-                      padding: 8px 12px !important;
-                      margin: 2px !important;
-                      border-radius: 6px !important;
-                    }
-                    
-                    .content-tabs {
-                      padding: 15px !important;
-                      margin: 10px 0 !important;
-                      border-radius: 8px !important;
-                    }
-                    
-                    .modal-dialog {
-                      margin: 10px !important;
-                      max-width: calc(100vw - 20px) !important;
-                    }
-                    
-                    .modal-content {
-                      border-radius: 8px !important;
-                    }
-                    
-                    .card {
-                      margin-bottom: 15px !important;
-                      border-radius: 8px !important;
-                    }
-                    
-                    .card-body {
-                      padding: 15px !important;
-                    }
-                    
-                    /* Melhorias específicas para página de administrador */
-                    .header-machine {
                       background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%) !important;
                       color: white !important;
-                      padding: 20px !important;
-                      margin-bottom: 20px !important;
-                      border-radius: 12px !important;
+                      padding: 25px 20px !important;
+                      margin: -10px -10px 15px -10px !important;
+                      border-radius: 0 0 25px 25px !important;
+                      box-shadow: 0 8px 25px rgba(31,59,122,0.3) !important;
                       text-align: center !important;
-                      box-shadow: 0 4px 12px rgba(31,59,122,0.2) !important;
+                      position: relative !important;
+                      overflow: hidden !important;
+                    }
+                    
+                    .header-machine::before {
+                      content: '' !important;
+                      position: absolute !important;
+                      top: 0 !important;
+                      left: 0 !important;
+                      right: 0 !important;
+                      bottom: 0 !important;
+                      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') !important;
+                      pointer-events: none !important;
                     }
                     
                     .header-machine h1 {
-                      font-size: 1.5rem !important;
+                      font-size: 1.8rem !important;
                       margin: 0 !important;
-                      font-weight: 600 !important;
+                      font-weight: 800 !important;
+                      text-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+                      position: relative !important;
+                      z-index: 1 !important;
                     }
                     
-                    /* Abas do administrador */
+                    /* Abas em layout vertical otimizado */
                     .tab-buttons {
-                      display: grid !important;
-                      grid-template-columns: 1fr 1fr !important;
+                      display: flex !important;
+                      flex-direction: column !important;
                       gap: 8px !important;
                       margin-bottom: 20px !important;
-                      padding: 0 !important;
+                      padding: 0 5px !important;
                     }
                     
                     .tab-btn {
-                      background: #f8fafc !important;
+                      background: white !important;
                       color: #1f3b7a !important;
-                      border: 2px solid #e2e8f0 !important;
-                      border-radius: 12px !important;
-                      padding: 15px 10px !important;
-                      font-size: 14px !important;
-                      font-weight: 600 !important;
+                      border: none !important;
+                      border-radius: 15px !important;
+                      padding: 18px 20px !important;
+                      font-size: 16px !important;
+                      font-weight: 700 !important;
                       text-align: center !important;
                       cursor: pointer !important;
-                      transition: all 0.3s ease !important;
+                      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                      box-shadow: 0 4px 15px rgba(0,0,0,0.08) !important;
+                      position: relative !important;
+                      overflow: hidden !important;
+                    }
+                    
+                    .tab-btn::before {
+                      content: '' !important;
+                      position: absolute !important;
+                      top: 0 !important;
+                      left: -100% !important;
+                      width: 100% !important;
+                      height: 100% !important;
+                      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent) !important;
+                      transition: left 0.5s !important;
+                    }
+                    
+                    .tab-btn:hover::before {
+                      left: 100% !important;
+                    }
+                    
+                    .tab-btn:active {
+                      transform: scale(0.98) !important;
                     }
                     
                     .tab-btn.active {
                       background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%) !important;
                       color: white !important;
-                      border-color: #1f3b7a !important;
-                      box-shadow: 0 4px 12px rgba(31,59,122,0.3) !important;
+                      box-shadow: 0 8px 25px rgba(31,59,122,0.4) !important;
+                      transform: translateY(-2px) !important;
                     }
                     
-                    /* Containers de formulário */
-                    .table-container {
+                    /* Containers com design premium */
+                    .table-container,
+                    .form-container {
                       background: white !important;
-                      border-radius: 12px !important;
-                      padding: 20px !important;
+                      border-radius: 20px !important;
+                      padding: 25px 20px !important;
                       margin-bottom: 20px !important;
-                      box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+                      box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+                      border: 1px solid rgba(31,59,122,0.1) !important;
+                      position: relative !important;
+                      overflow: hidden !important;
+                    }
+                    
+                    .table-container::before,
+                    .form-container::before {
+                      content: '' !important;
+                      position: absolute !important;
+                      top: 0 !important;
+                      left: 0 !important;
+                      right: 0 !important;
+                      height: 4px !important;
+                      background: linear-gradient(90deg, #1f3b7a, #2c5aa0, #667eea) !important;
                     }
                     
                     .table-header {
-                      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                      background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%) !important;
                       color: white !important;
-                      padding: 15px !important;
-                      margin: -20px -20px 20px -20px !important;
-                      border-radius: 12px 12px 0 0 !important;
-                      font-weight: 600 !important;
-                      font-size: 1.1rem !important;
+                      padding: 20px !important;
+                      margin: -25px -20px 25px -20px !important;
+                      border-radius: 20px 20px 0 0 !important;
+                      font-weight: 700 !important;
+                      font-size: 1.2rem !important;
                       text-align: center !important;
+                      text-transform: uppercase !important;
+                      letter-spacing: 1px !important;
+                      box-shadow: 0 4px 15px rgba(31,59,122,0.2) !important;
                     }
                     
-                    /* Formulários mobile otimizados */
+                    /* Formulários mobile premium */
                     .admin-form {
-                      padding: 0 !important;
+                      display: block !important;
+                      background: transparent !important;
+                    }
+                    
+                    .admin-form .form-group {
+                      margin-bottom: 20px !important;
+                      position: relative !important;
                     }
                     
                     .admin-form label {
                       display: block !important;
                       margin-bottom: 8px !important;
-                      font-weight: 600 !important;
-                      color: #374151 !important;
-                      font-size: 14px !important;
+                      font-weight: 700 !important;
+                      color: #1f3b7a !important;
+                      font-size: 15px !important;
+                      text-transform: uppercase !important;
+                      letter-spacing: 0.5px !important;
                     }
                     
                     .admin-form input[type="text"],
@@ -723,21 +733,23 @@ export default function App() {
                     .admin-form textarea {
                       width: 100% !important;
                       font-size: 16px !important;
-                      padding: 15px !important;
-                      margin-bottom: 15px !important;
+                      padding: 18px 20px !important;
+                      margin-bottom: 0 !important;
                       border: 2px solid #e2e8f0 !important;
-                      border-radius: 10px !important;
-                      background: #f8fafc !important;
-                      transition: all 0.3s ease !important;
+                      border-radius: 15px !important;
+                      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) !important;
+                      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05) !important;
                     }
                     
                     .admin-form input:focus,
                     .admin-form select:focus,
                     .admin-form textarea:focus {
-                      border-color: #1f3b7a !important;
+                      border-color: #3b82f6 !important;
                       background: white !important;
-                      box-shadow: 0 0 0 3px rgba(31,59,122,0.1) !important;
+                      box-shadow: 0 0 0 4px rgba(59,130,246,0.1), inset 0 2px 4px rgba(0,0,0,0.05) !important;
                       outline: none !important;
+                      transform: translateY(-2px) !important;
                     }
                     
                     .admin-form button,
@@ -746,48 +758,202 @@ export default function App() {
                       background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%) !important;
                       color: white !important;
                       border: none !important;
-                      border-radius: 12px !important;
-                      padding: 15px !important;
-                      font-size: 16px !important;
-                      font-weight: 600 !important;
+                      border-radius: 15px !important;
+                      padding: 18px 20px !important;
+                      font-size: 17px !important;
+                      font-weight: 700 !important;
                       cursor: pointer !important;
+                      margin-top: 15px !important;
+                      box-shadow: 0 8px 25px rgba(31,59,122,0.3) !important;
+                      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                      text-transform: uppercase !important;
+                      letter-spacing: 1px !important;
                     }
                     
-                    /* Botões de ação melhorados para mobile */
+                    .admin-form button:hover,
+                    .admin-form input[type="submit"]:hover {
+                      transform: translateY(-3px) !important;
+                      box-shadow: 0 12px 35px rgba(31,59,122,0.4) !important;
+                    }
+                    
+                    .admin-form button:active,
+                    .admin-form input[type="submit"]:active {
+                      transform: translateY(-1px) !important;
+                      box-shadow: 0 6px 20px rgba(31,59,122,0.3) !important;
+                    }
+                    
+                    /* Botões de ação otimizados para mobile vertical */
                     .btn {
-                      padding: 12px 16px !important;
-                      font-size: 14px !important;
-                      margin: 4px !important;
-                      border-radius: 10px !important;
+                      padding: 14px 18px !important;
+                      font-size: 15px !important;
+                      margin: 3px 2px !important;
+                      border-radius: 12px !important;
                       border: none !important;
                       cursor: pointer !important;
-                      font-weight: 600 !important;
-                      transition: all 0.3s ease !important;
+                      font-weight: 700 !important;
+                      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
                       display: inline-flex !important;
                       align-items: center !important;
                       justify-content: center !important;
-                      min-width: 80px !important;
-                      box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+                      min-width: 90px !important;
+                      min-height: 44px !important;
+                      box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+                      text-transform: uppercase !important;
+                      letter-spacing: 0.5px !important;
+                      white-space: nowrap !important;
                     }
                     
                     .btn:active {
-                      transform: translateY(1px) !important;
-                      box-shadow: 0 1px 4px rgba(0,0,0,0.2) !important;
+                      transform: translateY(1px) scale(0.98) !important;
+                      box-shadow: 0 2px 6px rgba(0,0,0,0.2) !important;
                     }
                     
                     .btn-warning {
                       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
                       color: white !important;
+                      box-shadow: 0 4px 12px rgba(245,158,11,0.3) !important;
+                    }
+                    
+                    .btn-warning:hover {
+                      box-shadow: 0 6px 16px rgba(245,158,11,0.4) !important;
+                      transform: translateY(-1px) !important;
                     }
                     
                     .btn-danger {
                       background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
                       color: white !important;
+                      box-shadow: 0 4px 12px rgba(239,68,68,0.3) !important;
+                    }
+                    
+                    .btn-danger:hover {
+                      box-shadow: 0 6px 16px rgba(239,68,68,0.4) !important;
+                      transform: translateY(-1px) !important;
                     }
                     
                     .btn-primary {
                       background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
                       color: white !important;
+                      box-shadow: 0 4px 12px rgba(59,130,246,0.3) !important;
+                    }
+                    
+                    .btn-primary:hover {
+                      box-shadow: 0 6px 16px rgba(59,130,246,0.4) !important;
+                      transform: translateY(-1px) !important;
+                    }
+                    
+                    /* Container de botões com scroll horizontal */
+                    .action-buttons,
+                    .btn-group {
+                      display: flex !important;
+                      flex-wrap: nowrap !important;
+                      gap: 6px !important;
+                      justify-content: flex-start !important;
+                      align-items: center !important;
+                      margin: 8px 0 !important;
+                      overflow-x: auto !important;
+                      -webkit-overflow-scrolling: touch !important;
+                      padding: 4px 8px !important;
+                      scroll-behavior: smooth !important;
+                    }
+                    
+                    .action-buttons::-webkit-scrollbar,
+                    .btn-group::-webkit-scrollbar {
+                      height: 3px !important;
+                    }
+                    
+                    .action-buttons::-webkit-scrollbar-track,
+                    .btn-group::-webkit-scrollbar-track {
+                      background: rgba(0,0,0,0.05) !important;
+                      border-radius: 2px !important;
+                    }
+                    
+                    .action-buttons::-webkit-scrollbar-thumb,
+                    .btn-group::-webkit-scrollbar-thumb {
+                      background: rgba(31,59,122,0.2) !important;
+                      border-radius: 2px !important;
+                    }
+                    
+                    .action-buttons::-webkit-scrollbar-thumb:hover,
+                    .btn-group::-webkit-scrollbar-thumb:hover {
+                      background: rgba(31,59,122,0.4) !important;
+                    }
+                    
+                    /* Tabelas com scroll horizontal melhorado */
+                    .table-responsive {
+                      overflow-x: auto !important;
+                      -webkit-overflow-scrolling: touch !important;
+                      margin: 0 -10px !important;
+                      padding: 0 10px !important;
+                      border-radius: 15px !important;
+                    }
+                    
+                    /* Células de ação com scroll horizontal */
+                    table td:last-child,
+                    .custom-table td:last-child {
+                      min-width: 200px !important;
+                      text-align: center !important;
+                      padding: 12px 8px !important;
+                      white-space: nowrap !important;
+                      overflow-x: auto !important;
+                      -webkit-overflow-scrolling: touch !important;
+                    }
+                    
+                    /* Container scrollável para botões de ação */
+                    .action-buttons-container {
+                      overflow-x: auto !important;
+                      -webkit-overflow-scrolling: touch !important;
+                      padding: 4px 0 !important;
+                      margin: 0 -8px !important;
+                    }
+                    
+                    .action-buttons-container::-webkit-scrollbar {
+                      height: 4px !important;
+                    }
+                    
+                    .action-buttons-container::-webkit-scrollbar-track {
+                      background: rgba(0,0,0,0.1) !important;
+                      border-radius: 2px !important;
+                    }
+                    
+                    .action-buttons-container::-webkit-scrollbar-thumb {
+                      background: rgba(31,59,122,0.3) !important;
+                      border-radius: 2px !important;
+                    }
+                    
+                    .action-buttons-container::-webkit-scrollbar-thumb:hover {
+                      background: rgba(31,59,122,0.5) !important;
+                    }
+                    
+                    /* Botões menores para tabelas compactas */
+                    table .btn,
+                    .table-responsive .btn {
+                      padding: 10px 14px !important;
+                      font-size: 13px !important;
+                      min-width: 70px !important;
+                      min-height: 40px !important;
+                      margin: 2px 1px !important;
+                    }
+                    
+                    /* Melhor espaçamento em telas muito pequenas */
+                    @media (max-width: 380px) {
+                      .btn {
+                        padding: 12px 14px !important;
+                        font-size: 13px !important;
+                        min-width: 75px !important;
+                      }
+                      
+                      table .btn,
+                      .table-responsive .btn {
+                        padding: 8px 10px !important;
+                        font-size: 12px !important;
+                        min-width: 60px !important;
+                        min-height: 36px !important;
+                      }
+                      
+                      table td:last-child,
+                      .custom-table td:last-child {
+                        min-width: 160px !important;
+                      }
                     }
                     
                     /* Scroll horizontal para tabelas grandes */
