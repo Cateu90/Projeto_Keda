@@ -133,6 +133,44 @@ export default function App() {
                       margin-right: 20px !important;
                     }
                     
+                    input, select, textarea {
+                      width: 100% !important;
+                      max-width: 100% !important;
+                      padding: 15px !important;
+                      border: 2px solid #e2e8f0 !important;
+                      border-radius: 12px !important;
+                      font-size: 16px !important;
+                      background: white !important;
+                      transition: all 0.3s ease !important;
+                      box-sizing: border-box !important;
+                      margin: 0 !important;
+                    }
+                    
+                    /* CSS específico para campos de formulário ocuparem largura total */
+                    .form-container input,
+                    .form-container select,
+                    .form-container textarea {
+                      width: 100% !important;
+                      max-width: 100% !important;
+                      box-sizing: border-box !important;
+                      margin: 0 !important;
+                      padding: 15px !important;
+                    }
+                    
+                    /* Grid responsivo para campos */
+                    .form-row {
+                      display: flex !important;
+                      flex-wrap: wrap !important;
+                      gap: 15px !important;
+                      width: 100% !important;
+                      margin-bottom: 15px !important;
+                    }
+                    
+                    .form-row > div {
+                      flex: 1 !important;
+                      min-width: 200px !important;
+                    }
+                    
                     .menu li a:hover,
                     .menu li a.active {
                       background: rgba(255, 255, 255, 0.15) !important;
@@ -724,11 +762,12 @@ export default function App() {
                       background: white !important;
                       border-radius: 20px !important;
                       padding: 25px 20px !important;
-                      margin-bottom: 20px !important;
+                      margin: 0 0 20px 0 !important;
                       box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
                       border: 1px solid rgba(31,59,122,0.1) !important;
                       position: relative !important;
                       overflow: hidden !important;
+                      width: 100% !important;
                     }
                     
                     .table-container::before,

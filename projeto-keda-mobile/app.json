@@ -14,20 +14,21 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.keda.mobile"
+      "bundleIdentifier": "com.keda.mobile",
+      "buildNumber": "1",
+      "icon": "./assets/icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#1f3b7a"
+        "backgroundColor": "#ffffff"
       },
       "package": "com.keda.mobile",
       "versionCode": 1,
-      "edgeToEdgeEnabled": true,
-      "permissions": [
-        "INTERNET",
-        "ACCESS_NETWORK_STATE"
-      ]
+      "permissions": []
     },
     "web": {
       "favicon": "./assets/favicon.png"
