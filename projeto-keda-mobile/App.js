@@ -69,17 +69,13 @@ export default function App() {
             showsVerticalScrollIndicator={false}
             injectedJavaScript={`
               (function() {
-                // Detectar se é tablet baseado no tamanho da tela
                 const isTablet = window.innerWidth >= 768;
                 const isLandscape = window.innerWidth > window.innerHeight;
                 
-                // Adicionar CSS responsivo dinamicamente
                 const style = document.createElement('style');
                 
                 if (isTablet && isLandscape) {
-                  // Layout otimizado para tablets em modo horizontal - página de administrador
                   style.innerHTML = \`
-                    /* Layout híbrido para tablets horizontais */
                     .sidebar {
                       width: 280px !important;
                       height: 100vh !important;
@@ -94,10 +90,21 @@ export default function App() {
                     }
                     
                     .logo-emp img {
-                      width: 180px !important;
+                      width: 550px !important;
                       height: auto !important;
-                      margin-top: -30px !important;
-                      margin-bottom: -30px !important;
+                      margin-top: -50px !important;
+                      margin-bottom: -50px !important;
+                      display: block !important;
+                      margin-left: auto !important;
+                      margin-right: auto !important;
+                    }
+                    
+                    .logo-emp {
+                      text-align: center !important;
+                      width: 100% !important;
+                      display: flex !important;
+                      justify-content: center !important;
+                      align-items: center !important;
                     }
                     
                     .menu {
@@ -140,7 +147,6 @@ export default function App() {
                       background: #f8fafc !important;
                     }
                     
-                    /* Header melhorado para horizontal */
                     .header-machine {
                       background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
                       color: white !important;
@@ -156,7 +162,6 @@ export default function App() {
                       font-weight: 700 !important;
                     }
                     
-                    /* Abas em layout horizontal otimizado */
                     .tab-buttons {
                       display: grid !important;
                       grid-template-columns: repeat(4, 1fr) !important;
@@ -193,7 +198,6 @@ export default function App() {
                       transform: translateY(-2px) !important;
                     }
                     
-                    /* Layout em duas colunas para formulários */
                     .table-container {
                       background: white !important;
                       border-radius: 15px !important;
@@ -213,7 +217,6 @@ export default function App() {
                       text-align: center !important;
                     }
                     
-                    /* Formulários em grid para tablets */
                     .admin-form {
                       display: grid !important;
                       grid-template-columns: 1fr 1fr !important;
@@ -525,21 +528,70 @@ export default function App() {
                       width: 100% !important;
                     }
                     
-                    /* Tabelas responsivas */
+                    /* Tabelas responsivas - ocupando toda largura */
                     .table-responsive {
                       overflow-x: auto !important;
                       -webkit-overflow-scrolling: touch !important;
+                      width: 100% !important;
+                      margin: 0 !important;
                     }
                     
                     table {
-                      min-width: 600px !important;
-                      font-size: 12px !important;
+                      width: 100% !important;
+                      max-width: 100% !important;
+                      font-size: 14px !important;
+                      border-collapse: separate !important;
+                      border-spacing: 0 !important;
+                      background: white !important;
+                      border-radius: 12px !important;
+                      overflow: hidden !important;
+                      box-shadow: 0 6px 20px rgba(31,59,122,0.15) !important;
+                      margin: 10px 0 !important;
                     }
                     
-                    table th,
+                    /* Tabela específica para receitas - melhor visibilidade */
+                    .receitas-table,
+                    table[data-section="receitas"] {
+                      font-size: 15px !important;
+                      border-radius: 15px !important;
+                    }
+                    
+                    table th {
+                      background: linear-gradient(135deg, #1f3b7a 0%, #2c5aa0 100%) !important;
+                      color: white !important;
+                      padding: 16px 12px !important;
+                      font-size: 14px !important;
+                      font-weight: 700 !important;
+                      text-transform: uppercase !important;
+                      letter-spacing: 0.5px !important;
+                      text-align: center !important;
+                      border: none !important;
+                    }
+                    
                     table td {
-                      padding: 8px 4px !important;
-                      white-space: nowrap !important;
+                      padding: 14px 10px !important;
+                      font-size: 14px !important;
+                      text-align: center !important;
+                      border-bottom: 1px solid #e2e8f0 !important;
+                      vertical-align: middle !important;
+                      word-wrap: break-word !important;
+                      border-left: none !important;
+                      border-right: none !important;
+                    }
+                    
+                    table tr:nth-child(even) {
+                      background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%) !important;
+                    }
+                    
+                    table tr:hover {
+                      background: linear-gradient(90deg, #dbeafe 0%, #bfdbfe 100%) !important;
+                      transform: scale(1.01) !important;
+                      box-shadow: 0 4px 12px rgba(59,130,246,0.2) !important;
+                      transition: all 0.2s ease !important;
+                    }
+                    
+                    table tr:last-child td {
+                      border-bottom: none !important;
                     }
                     
                     /* Formulários mobile */
