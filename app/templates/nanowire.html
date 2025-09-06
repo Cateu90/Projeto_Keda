@@ -154,7 +154,6 @@
             { titulo: "Manual de Manutenção Nanowire", arquivo: "static/manuais/manual_manutencao_nanowire.pdf" }
         ];
 
-        // Função para renderizar a tabela de manuais
         function renderManuaisTable() {
             const tbody = document.getElementById('manuaisTableBody');
             if (!tbody) return;
@@ -165,7 +164,6 @@
                 </tr>
             `).join('');
         }
-        // Dados das receitas Nanowire
         const nanowireReceitas = [
             {
                 name: "Receitas de Crescimento Básico",
@@ -186,7 +184,7 @@
             }
         ];
 
-        // Dados dos manuais Nanowire
+        
         const nanowireManuais = [
             {
                 name: "Manuais de Operação",
@@ -205,22 +203,21 @@
             }
         ];
 
-        // Headers das tabelas (12 colunas)
+        
         const tableHeaders = [
             "ID", "Material/Título", "Pureza/Versão", "Tamanho/Tipo", "Temperatura/Formato", "Tempo/Tamanho", "Atmosfera/Idioma", "Qualidade/Acesso", "Status", "Data", "Operador/Autor", "Lote/Código"
         ];
 
         let currentTab = 'receitas';
 
-        // Função para alternar abas
+        
         function switchTab(tabName) {
-            // Atualizar botões
+            
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
 
-            // Atualizar conteúdo
             document.querySelectorAll('.tab-pane').forEach(pane => {
                 pane.style.display = 'none';
             });
@@ -229,7 +226,7 @@
             currentTab = tabName;
         }
 
-        // Função para pesquisar
+        
         function searchContent(searchTerm, contentType) {
             const resultsContainer = document.getElementById(`${contentType}Results`);
             const data = contentType === 'receitas' ? nanowireReceitas : nanowireManuais;
@@ -274,7 +271,7 @@
             }
         }
 
-        // Função para criar HTML da tabela
+      
         function createTableHTML(tableName, data) {
             let tableHTML = `
                 <div class="table-container">
@@ -293,7 +290,7 @@
                 tableHTML += `<th>${header}</th>`;
             });
             tableHTML += `</tr></thead><tbody>`;
-            // Garantir 10 linhas
+           
             for (let i = 0; i < 10; i++) {
                 let row = data[i] || [];
                 tableHTML += '<tr>';
@@ -307,9 +304,9 @@
             return tableHTML;
         }
 
-        // Event listeners
+       
         document.addEventListener('DOMContentLoaded', function() {
-            // Tabs
+          
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const tabName = this.getAttribute('data-tab');
@@ -318,14 +315,8 @@
                 });
             });
 
-            // Search inputs
-            document.getElementById('searchInputReceitas').addEventListener('input', function(e) {
-                searchContent(e.target.value, 'receitas');
-            });
-
-            document.getElementById('searchInputManuais').addEventListener('input', function(e) {
-                searchContent(e.target.value, 'manuais');
-            });
+            
+            switchTab('receitas');
         });
     </script>
 </body>

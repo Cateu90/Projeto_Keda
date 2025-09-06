@@ -55,7 +55,6 @@ def edit_video(request: Request, video_id: int, titulo: str = Form(...), url: st
     video.descricao = descricao
     video.maquina = maquina
     db.commit()
-    # Após editar, redireciona para a aba manuais do admin
     return RedirectResponse("/admin?aba_ativa=manuais", status_code=303)
 
 @router.get("/admin/videos/delete/{video_id}")
@@ -64,5 +63,4 @@ def delete_video(request: Request, video_id: int, db: Session = Depends(get_db))
     if video:
         db.delete(video)
         db.commit()
-    # Redireciona para a aba manuais do admin para garantir atualização da lista
     return RedirectResponse("/admin?aba_ativa=manuais", status_code=303)

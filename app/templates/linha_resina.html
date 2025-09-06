@@ -54,7 +54,6 @@
             </div>
 
             <div class="tab-content">
-                <!-- Aba Receitas -->
                 <div id="receitas-tab" class="tab-pane active">
                     <div class="search-container">
                         <form method="get" style="display:flex;gap:8px;">
@@ -151,13 +150,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     
     <script>
-        // Dados dos manuais Linha de Resina (exemplo)
         const linhaResinaManuaisSimples = [
             { titulo: "Manual de Operação Linha de Resina", arquivo: "static/manuais/manual_operacao_linha_resina.pdf" },
             { titulo: "Manual de Manutenção Linha de Resina", arquivo: "static/manuais/manual_manutencao_linha_resina.pdf" }
         ];
 
-        // Função para renderizar a tabela de manuais
         function renderManuaisTable() {
             const tbody = document.getElementById('manuaisTableBody');
             if (!tbody) return;
@@ -168,7 +165,7 @@
                 </tr>
             `).join('');
         }
-    // Dados das receitas Linha de resina
+    
     const linhaResinaReceitas = [
             {
                 name: "Receitas de Crescimento Básico",
@@ -189,7 +186,7 @@
             }
         ];
 
-    // Dados dos manuais Linha de resina
+
     const linhaResinaManuais = [
             {
                 name: "Manuais de Operação",
@@ -208,22 +205,22 @@
             }
         ];
 
-        // Headers das tabelas (12 colunas)
+
         const tableHeaders = [
             "ID", "Material/Título", "Pureza/Versão", "Tamanho/Tipo", "Temperatura/Formato", "Tempo/Tamanho", "Atmosfera/Idioma", "Qualidade/Acesso", "Status", "Data", "Operador/Autor", "Lote/Código"
         ];
 
         let currentTab = 'receitas';
 
-        // Função para alternar abas
+
         function switchTab(tabName) {
-            // Atualizar botões
+
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
             document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
 
-            // Atualizar conteúdo
+
             document.querySelectorAll('.tab-pane').forEach(pane => {
                 pane.style.display = 'none';
             });
@@ -232,7 +229,7 @@
             currentTab = tabName;
         }
 
-        // Função para pesquisar
+        
         function searchContent(searchTerm, contentType) {
             const resultsContainer = document.getElementById(`${contentType}Results`);
             const data = contentType === 'receitas' ? linhaResinaReceitas : linhaResinaManuais;
@@ -277,7 +274,7 @@
             }
         }
 
-        // Função para criar HTML da tabela
+
         function createTableHTML(tableName, data) {
             let tableHTML = `
                 <div class="table-container">
@@ -307,7 +304,7 @@
                 tableHTML += `<th>${header}</th>`;
             });
             tableHTML += `</tr></thead><tbody>`;
-            // Garantir 10 linhas
+
             for (let i = 0; i < 10; i++) {
                 let row = data[i] || [];
                 tableHTML += '<tr>';
@@ -321,9 +318,9 @@
             return tableHTML;
         }
 
-        // Event listeners
+       
         document.addEventListener('DOMContentLoaded', function() {
-            // Tabs
+          
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const tabName = this.getAttribute('data-tab');
@@ -332,13 +329,13 @@
                 });
             });
 
-            // Exibir a aba ativa corretamente ao carregar
+     
             document.querySelectorAll('.tab-pane').forEach(pane => {
                 pane.style.display = 'none';
             });
             document.getElementById('receitas-tab').style.display = 'block';
 
-            // Search inputs
+            
             document.getElementById('searchInputReceitas').addEventListener('input', function(e) {
                 searchContent(e.target.value, 'receitas');
             });

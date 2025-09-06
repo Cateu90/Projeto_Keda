@@ -425,7 +425,6 @@
             </div>
         </div>
 
-        <!-- MANUAIS TAB -->
         <div id="tab-manuais" class="tab-content">
             <div class="header-machine">
                 <h1>📚 Biblioteca de Manuais</h1>
@@ -466,7 +465,7 @@
             </div>
         </div>
 
-        <!-- ADMIN TAB -->
+
         <div id="tab-admin" class="tab-content">
             <div class="header-machine">
                 <h1>⚙️ Painel Administrativo</h1>
@@ -502,15 +501,15 @@
 
     <script>
         function showTab(tabName) {
-            // Hide all tabs
+            
             const tabs = document.querySelectorAll('.tab-content');
             tabs.forEach(tab => tab.classList.remove('active'));
             
-            // Remove active class from all nav items
+            
             const navItems = document.querySelectorAll('.menu a');
             navItems.forEach(item => item.classList.remove('active'));
             
-            // Show selected tab
+          
             document.getElementById('tab-' + tabName).classList.add('active');
             document.getElementById('nav-' + tabName).classList.add('active');
         }
@@ -535,7 +534,7 @@
             alert('🔧 ' + actions[action] + '\n\nFuncionalidade em desenvolvimento.');
         }
 
-        // Initialize
+       
         document.addEventListener('DOMContentLoaded', function() {
             showTab('home');
         });

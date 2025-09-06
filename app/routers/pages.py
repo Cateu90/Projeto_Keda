@@ -86,7 +86,6 @@ async def login(
     auth_service = AuthService(db)
     user = None
     if tipo == "admin":
-        # login admin por CPF (username)
         user = auth_service.authenticate_user(identificador, password)
         if not user or not user.is_admin:
             return templates.TemplateResponse("login.html", {"request": request, "error": "CPF ou senha incorretos ou não é admin."})
@@ -96,7 +95,6 @@ async def login(
         return response
 
     elif tipo == "cliente":
-        # login cliente por número de série (num_serie)
         from ..models import Cliente
         cliente = db.query(Cliente).filter(Cliente.num_serie == identificador.strip()).first()
         if not cliente or (cliente.senha or '').strip() != password.strip():

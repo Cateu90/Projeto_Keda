@@ -5,11 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/css/style.css">
     <style>
-        /* Removido scroll das abas */
         .table-container {
             margin-bottom: 24px;
         }
-        /* Scroll para tabela de edição de receita */
+
         .modal-content .custom-table {
             display: block;
             max-height: 300px;
@@ -483,7 +482,6 @@
     </div>
 </div>
 <script>
-// Função para criar tabela HTML a partir do JSON dos dados
 function criarTabelaPlanilha(dados) {
     let html = '<div style="overflow-x:auto;"><table class="custom-table" style="min-width:1200px;">';
     html += '<thead><tr>';
@@ -500,7 +498,7 @@ function criarTabelaPlanilha(dados) {
     return html;
 }
 
-// Modal simples
+
 function showModal(titulo, conteudo) {
     let modalBg = document.createElement('div');
     modalBg.style.position = 'fixed';
@@ -523,12 +521,10 @@ function showModal(titulo, conteudo) {
     modalBg.appendChild(modal);
     document.body.appendChild(modalBg);
 }
-// Monta o JSON da planilha antes de enviar o formulário de receitas
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.querySelector('#receitas-section form.admin-form');
     if (form) {
         form.addEventListener('submit', function(e) {
-            // Montar array de arrays com os dados da planilha
             const linhas = [];
             for (let i = 1; i <= 10; i++) {
                 const linha = [
@@ -547,12 +543,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 ];
                 linhas.push(linha);
             }
-            // Preencher campo oculto com JSON
             form.querySelector('#receita-dados').value = JSON.stringify(linhas);
         });
     }
 
-    // Botão visualizar dados da receita
     document.querySelectorAll('.btn-visualizar').forEach(btn => {
         btn.addEventListener('click', function() {
             let dados = [];
@@ -563,26 +557,25 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Ativa a aba correta se aba_ativa estiver definida
     var abaAtiva = "{{ aba_ativa|default('') }}";
     if (abaAtiva === 'receitas' || abaAtiva === 'manuais' || abaAtiva === 'clientes' || abaAtiva === 'admins') {
         showSection(abaAtiva);
     }
 });
 function showSection(section) {
-    // Esconde todas as abas
+
     document.querySelectorAll('.tab-pane').forEach(pane => pane.style.display = 'none');
-    // Remove active dos botões
+  
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    // Mostra a aba selecionada
+  
     document.getElementById(section+'-section').style.display = 'block';
-    // Ativa o botão
+ 
     const idx = section === 'clientes' ? 0 : section === 'receitas' ? 1 : 2;
     document.querySelectorAll('.tab-btn')[idx].classList.add('active');
 }
-// Exibe a aba de receitas por padrão
+
 window.onload = function() { showSection('receitas'); };
-// Função para abrir modal de edição
+
 function abrirModalEditar(html) {
     document.getElementById('modal-editar-body').innerHTML = html;
     document.getElementById('modal-editar').style.display = 'flex';
@@ -590,7 +583,7 @@ function abrirModalEditar(html) {
 document.getElementById('modal-editar-close').onclick = function() {
     document.getElementById('modal-editar').style.display = 'none';
 };
-// Eventos para botões de editar (receitas, manuais, clientes)
+
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.btn-editar-receita').forEach(btn => {
         btn.addEventListener('click', function() {
@@ -639,7 +632,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }, 100);
         });
     });
-    // Modal edição de administrador
+  
     document.querySelectorAll('.btn-editar-admin').forEach(btn => {
         btn.addEventListener('click', function() {
             const id = this.dataset.id;
@@ -671,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Modal edição de vídeo
+ 
     document.querySelectorAll('.btn-editar-video').forEach(btn => {
         btn.addEventListener('click', function() {
             const id = this.dataset.id;
@@ -698,7 +691,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Modal edição de manual
+
     document.querySelectorAll('.btn-editar-manual').forEach(btn => {
         btn.addEventListener('click', function() {
             const id = this.dataset.id;

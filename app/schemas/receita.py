@@ -6,7 +6,7 @@ class ReceitaBase(BaseModel):
     material: str
     maquina: str
     grau_dureza: str
-    dados: Any  # pode ser dict ou list
+    dados: Any  
 
 class ReceitaCreate(ReceitaBase):
     pass

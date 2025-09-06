@@ -18,7 +18,6 @@ def get_db():
     finally:
         db.close()
 
-# Cadastro de novo admin
 @router.post("/admin/cadastrar_admin", response_class=HTMLResponse)
 async def cadastrar_admin(request: Request, username: str = Form(...), password: str = Form(...), db: Session = Depends(get_db)):
     user_repo = UserRepository()
